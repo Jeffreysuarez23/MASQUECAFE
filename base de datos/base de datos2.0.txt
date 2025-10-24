@@ -1,0 +1,126 @@
+CREATE DATABASE masquecafe
+
+CREATE TABLE rol(
+    rol varchar(30) PRIMARY KEY null,
+    descripcion longtext null
+)
+
+CREATE TABLE clientes(
+    nombre varchar(100) null,
+    apellidos varchar(150) null,
+    nacimiento date null,
+    rol varchar(30) null,
+    ciudad varchar(50) null,
+    genero varchar(30) null,
+    correo varchar(150) null PRIMARY KEY,
+    clave varchar(101) null,
+    FOREIGN KEY(rol) REFERENCES rol(rol)
+)
+
+CREATE TABLE HojaDeVidaPersonal(
+    foto longblob null,
+    presentacion longtext null,
+    nombre varchar(100) null,
+    TipoDocumento varchar(50) null,
+    identificacion int(10) PRIMARY KEY null,
+    FechaNacimiento date null,
+    domicilio varchar(100) null,
+    telefono int(30) null,
+    celular int(30) null,
+    correo varchar(150) null,
+    estudios longtext null,
+    segundarios longtext null,
+    universitarios longtext null,
+    posgrados longtext null,
+    experiencia longtext null,
+    ReferenciaLaboral longtext null,
+    ReferenciasPersonales longtext null,
+    imagen varchar(250) null
+)
+
+
+
+CREATE TABLE hojadevidaaspirante(
+    apellidos varchar(100) null,
+    nombre varchar(50) null,
+    nacimiento date null,
+    lugar_nacimiento varchar(100) null,
+    direccion varchar(200)  null,
+    ciudad varchar(100) null,
+    telefono varchar(18) null,
+    celular varchar(18) null,
+    correo varchar(150) null,
+    nacionalidad varchar(100) null,
+    profesion varchar(60) null,
+    estado_civil varchar(60) null,
+    tiempo_experiencia int(100) null,
+    tipo_documento varchar(70) null,
+    numero_documento int(10) PRIMARY KEY null,
+    expedida varchar(100) null,
+    vehiculo varchar(10) null,
+    licencia_conducir varchar(20) null,
+    categoria varchar(200) null,
+    perfil_laboral longtext null,
+    trabaja_actualmente varchar(30) null,
+    que_empresa varchar(100) null,
+    empleado_independiente varchar(60) null,
+    tipo_contrato longtext null,
+    trabajo_antes varchar(30) null,
+    solicito_antes varchar(30) null,
+    fecha date null,
+    conoce_equipo varchar(30) null,
+    nombre_conocido varchar(60) null,
+    parientes_aqui varchar(20) null,
+    nombre_pariente varchar(60) null,
+    conocimiento_vacante varchar(70) null,
+    trabajar_otro_lugar varchar(50) null,
+    vive_en_casa varchar(50) null,
+    nombre_arrendador varchar(100) null,
+    telefono_arrendador int(18) null,
+    tiempo_residencia varchar(100) null,
+    ingreso_adicional varchar(20) null,
+    cantidad int(250) null,
+    obligaciones_mensuales varchar(250) null,
+    porque_conceptos longtext null,
+    aspiracion_salarial int(250) null,
+    principal_aficion varchar(250) null,
+    practica_deporte varchar(20) null,
+    cual varchar(250) null,
+    reconocimiento_actividades longtext null,
+    cualDeporte varchar(250) null,
+    imagen varchar(250)  null
+)
+CREATE TABLE productos(
+    id_producto int(11) PRIMARY KEY null,
+    nombre varchar(150) null,
+    stock varchar(250) null,
+    precio longtext null,
+    descripción varchar(255) null,
+    imagen varchar(255)
+)
+
+CREATE TABLE contacto(
+    nombre varchar(60) null,
+    correo varchar(150) null,
+    telefono varchar(20) PRIMARY KEY null,
+    mensaje varchar(255) null
+)
+
+CREATE TABLE opinion(
+    nombre varchar(60) null,
+    correo varchar(150) null,
+    telefono varchar(20) PRIMARY KEY null,
+    opinion longtext null
+)
+
+CREATE TABLE compras (
+    id_producto int(11) PRIMARY KEY, 
+    nombre_comprador varchar(60) null,
+    fecha date null,
+    descripcion longtext null,
+    cantidad int(200) null,
+    precio_unitario int(200) null,
+    precio_total int(200) null,
+    metodo_pago varchar(200) null,
+    FOREIGN KEY(id_producto) REFERENCES productos(id_producto)
+)
